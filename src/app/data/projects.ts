@@ -11,7 +11,8 @@ export type Project = {
     live?: Link;
     post?: Link;
     hackathon?: { event: string; result?: string };
-    // set when there's a writeup: src/writeups/<slug>.mdx, shown at /projects/<slug>
+    // the slug of this project's writeup (src/writeups/<slug>.mdx): adds "Read the writeup" to
+    // its row, and its links to the writeup page
     writeup?: string;
 };
 

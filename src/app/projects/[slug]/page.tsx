@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Corners from "../../Corners";
 import Nav from "../../Nav";
-import { formatDate, linksOf, plainDescription, PROJECTS } from "../../data/projects";
+import { linksOf, PROJECTS } from "../../data/projects";
+import { formatWriteupDate, getWriteup, writeupSlugs } from "../../data/writeups";
 
-// One page per project that has a writeup (src/writeups/<slug>.mdx).
-const withWriteup = PROJECTS.filter((p) => p.writeup);
-const bySlug = (slug: string) => withWriteup.find((p) => p.writeup === slug)!;
-
+// One page per writeup (src/writeups/<slug>.mdx). If a project points at it with
+// `writeup: "<slug>"`, that project's links show under the title.
 export function generateStaticParams() {
-    return withWriteup.map((p) => ({ slug: p.writeup! }));
+    return writeupSlugs().map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;
@@ -18,12 +17,17 @@ export async function generateMetadata({
     params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
     const { slug } = await params;
-    const p = bySlug(slug);
+    const { meta } = await getWriteup(slug);
     return {
-        title: p.name,
-        description: plainDescription(p.description),
+        title: meta.title,
+        description: meta.description,
         alternates: { canonical: `/projects/${slug}` },
-        openGraph: { type: "article", title: p.name, description: plainDescription(p.description) },
+        openGraph: {
+            type: "article",
+            title: meta.title,
+            description: meta.description,
+            publishedTime: meta.date,
+        },
     };
 }
 
@@ -31,8 +35,8 @@ export default async function Writeup({
     params,
 }: PageProps<"/projects/[slug]">) {
     const { slug } = await params;
-    const p = bySlug(slug);
-    const { default: Body } = await import(`@/writeups/${slug}.mdx`);
+    const { Body, meta } = await getWriteup(slug);
+    const project = PROJECTS.find((p) => p.writeup === slug);
 
     return (
         <main className="relative h-dvh overflow-hidden">
@@ -44,22 +48,23 @@ export default async function Writeup({
                     >
                         {"←"} projects
                     </Link>
-                    <h1 className="mt-6 text-3xl">{p.name}</h1>
+                    <h1 className="mt-6 text-3xl">{meta.title}</h1>
                     <p className="mt-3 flex flex-wrap gap-x-4 font-mono text-sm text-[var(--muted)]">
-                        <time dateTime={p.date} className="opacity-70">
-                            {formatDate(p.date)}
+                        <time dateTime={meta.date} className="opacity-70">
+                            {formatWriteupDate(meta.date)}
                         </time>
-                        {linksOf(p).map(({ label, href }) => (
-                            <a
-                                key={href}
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hack-link"
-                            >
-                                {label} ↗
-                            </a>
-                        ))}
+                        {project &&
+                            linksOf(project).map(({ label, href }) => (
+                                <a
+                                    key={href}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hack-link"
+                                >
+                                    {label} ↗
+                                </a>
+                            ))}
                     </p>
                     <div className="prose-writeup mt-10">
                         <Body />

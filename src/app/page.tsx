@@ -73,7 +73,7 @@ export default function Home() {
                 <p className="mt-6 max-w-md">
                     I study Applied Math and Data Science at UC Berkeley. I also{" "}
                     <Link href="/projects" className="link">
-                        build things
+                        build cool projects
                     </Link>{" "}
                     and{" "}
                     <Link href="/hacks" className="link">

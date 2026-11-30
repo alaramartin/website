@@ -491,3 +491,41 @@ body {
 .recent-item:focus-visible .recent-icon {
     transform: translateX(0.15em);
 }
+
+/* /projects: a box per writeup above the project list, rounded like the /hacks media. On hover it
+   lifts a little and the border and title go red. */
+.writeup-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--muted) 28%, transparent);
+    border-radius: 0.5rem;
+    transition:
+        border-color 0.15s,
+        transform 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .writeup-box:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.writeup-box-title {
+    transition: color 0.15s;
+}
+
+.writeup-box:hover {
+    border-color: rgb(var(--accent-rgb));
+}
+
+.writeup-box:hover .writeup-box-title {
+    color: rgb(var(--accent-rgb));
+}
+
+.writeup-box:focus-visible {
+    outline: 1.5px solid rgba(var(--accent-rgb), 0.6);
+    outline-offset: 2px;
+}
