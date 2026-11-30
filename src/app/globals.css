@@ -448,3 +448,46 @@ body {
     border: 0;
     border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
 }
+
+/* "Most recently, I:" items: hung off a short red rule, with an icon after saying where the
+   link goes. On hover the text turns red, the rule stretches and the icon steps forward. */
+.recent-item {
+    position: relative;
+    display: inline-block;
+    padding-left: 1.4em;
+    transition: color 0.15s;
+}
+
+.recent-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.8em;
+    height: 1px;
+    background: rgb(var(--accent-rgb));
+    transition: width 0.2s ease-out;
+}
+
+.recent-icon {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.05em;
+    color: rgb(var(--accent-rgb));
+    transition: transform 0.2s ease-out;
+}
+
+.recent-item:hover,
+.recent-item:focus-visible {
+    color: rgb(var(--accent-rgb));
+}
+
+.recent-item:hover::before,
+.recent-item:focus-visible::before {
+    width: 1.1em;
+}
+
+.recent-item:hover .recent-icon,
+.recent-item:focus-visible .recent-icon {
+    transform: translateX(0.15em);
+}

@@ -40,7 +40,9 @@ const PIVOT_EM = 10;
 const FAN_DEG = 6;
 const SEP_EM = LINE_EM; // a full line, so fanned cards never cover each other
 const FAN_MARGIN_PX = 16; // breathing room left at the screen's edges
-const FAN_MARGIN_TOP_NARROW_PX = 72; // phones: keep "Hi, I'm" well clear of the top
+const FAN_MARGIN_TOP_PX = 44; // keep "Hi, I'm" clear of the nav
+const FAN_MARGIN_TOP_NARROW_PX = 72; // phones: well clear of the top
+const FAN_MARGIN_BOTTOM_NARROW_PX = 56; // phones: clear of the icons along the bottom
 
 // The fan opens and closes on a spring, so it can turn around mid-swing from wherever it is.
 const SPRING_K = 230; // stiffness, 1/s^2
@@ -104,12 +106,13 @@ function fanOrder(current: number, below: number): number[] {
 
 // The widest fan that fits in the space above and below the pivot word. Every way of splitting
 // the cards between up and down is tried, preferring the one closest to how the room itself is
-// split, at the widest angle that fits, tightening the angle until something does.
+// split, at the widest angle that fits, tightening the angle until something does. `fits` is
+// false when even the tightest fan runs past the room, and the closest one is returned.
 function fitFan(
     current: number,
     widthOf: (word: number) => number,
     { up, down, left, right }: Room,
-): Fan {
+): { fan: Fan; fits: boolean } {
     const others = WORDS.length - 1;
     // With an adjective pivot the name is always above it, so at most others - 1 go down.
     const maxBelow = current === 0 ? others : others - 1;
@@ -141,11 +144,11 @@ function fitFan(
         for (const below of splits) {
             const fan = { deg, pivot, below };
             const over = fits(fan);
-            if (over <= 0) return fan;
+            if (over <= 0) return { fan, fits: true };
             if (over < bestOver) [best, bestOver] = [fan, over];
         }
     }
-    return best;
+    return { fan: best, fits: false };
 }
 
 // The leading letter changes case twice per cycle: entering the adjectives and returning to the name.
@@ -365,45 +368,58 @@ export default function Headline() {
 
     // Sizes the fan to the room between the screen's edges and "Hi, I'm" above / the blurb below.
     // Only from fully closed: reopening mid-swing keeps the shape the cards are already in.
-    const openFan = () => {
+    // With `onlyIfFits`, it stays closed when the screen is too short for the fan.
+    const openFan = (onlyIfFits = false) => {
         const box = boxRef.current;
         if (box && openRef.current < 0.001) {
             const em = parseFloat(getComputedStyle(box).fontSize);
             const { top, left } = box.getBoundingClientRect();
             const hi = hiRef.current?.offsetHeight ?? 0;
-            const blurb = box.nextElementSibling;
-            const below = blurb
-                ? blurb.getBoundingClientRect().bottom - (top + LINE_EM * em)
+            // Everything under the headline (the blurb and the list after it) has to stay on
+            // screen, less the slack in the gaps the fan can eat into before it moves them.
+            const parent = box.parentElement;
+            const slack = [
+                ...(parent?.querySelectorAll<HTMLElement>("[data-fan-slack]") ?? []),
+            ].reduce((sum, el) => sum + el.offsetHeight, 0);
+            const below = parent
+                ? parent.getBoundingClientRect().bottom -
+                  (top + LINE_EM * em) -
+                  slack
                 : 0;
             const narrow = !window.matchMedia("(min-width: 48rem)").matches;
-            const marginTop = narrow ? FAN_MARGIN_TOP_NARROW_PX : FAN_MARGIN_PX;
+            const marginTop = narrow ? FAN_MARGIN_TOP_NARROW_PX : FAN_MARGIN_TOP_PX;
             // Sideways the cards may use part of the page's side margin, but on phones keep
             // the same breathing room as everywhere else.
             const marginSide = narrow ? FAN_MARGIN_PX : FAN_MARGIN_PX / 4;
             const up = (top - hi - marginTop) / em;
+            const marginBottom = narrow ? FAN_MARGIN_BOTTOM_NARROW_PX : FAN_MARGIN_PX;
             const down =
-                (window.innerHeight - FAN_MARGIN_PX - top) / em -
+                (window.innerHeight - marginBottom - top) / em -
                 LINE_EM -
                 below / em;
-            setFan(
-                fitFan(current, (i) => cardWidths[i] ?? widest, {
+            const { fan, fits } = fitFan(
+                current,
+                (i) => cardWidths[i] ?? widest,
+                {
                     up,
                     down,
                     left: (left - marginSide) / em,
                     right: (window.innerWidth - marginSide - left) / em,
-                }),
+                },
             );
+            if (onlyIfFits && !fits) return;
+            setFan(fan);
         }
         setFanned(true);
     };
 
     // Touch screens have no hover, so there the fan starts out open (once the cards are measured,
-    // so it's sized right) and tapping the "a" folds it away and back.
+    // so it's sized right, and only if it fits) and tapping the "a" folds it away and back.
     const autoOpened = useRef(false);
     const autoOpen = useEffectEvent(() => {
         if (autoOpened.current) return;
         autoOpened.current = true;
-        openFan();
+        openFan(true);
     });
     useEffect(() => {
         if (!Object.keys(cardWidths).length) return;
@@ -425,6 +441,15 @@ export default function Headline() {
         else above = Math.max(above, r.out);
         width = Math.max(width, r.right);
     });
+
+    // How far the open fan pushes the blurb down, for the page to take out of the gap below it.
+    const drop = height - LINE_EM;
+    useLayoutEffect(() => {
+        boxRef.current?.parentElement?.style.setProperty(
+            "--fan-drop",
+            `calc(${drop} * ${HEAD_SIZE})`,
+        );
+    }, [drop]);
 
     return (
         <>
