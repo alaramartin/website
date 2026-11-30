@@ -1,20 +1,15 @@
-// The /projects page.
-// Data carried over from me.alaramartin.com (github.com/alaramartin/website-plain, app/data/info.ts).
-
 export type Link = { label: string; href: string };
 
 export type Project = {
     name: string;
     // "YYYY-MM"; mostly the repo's created_at month
     date: string;
+    // may contain inline links written as [text](url)
     description: string;
     stack: string[];
     github: string;
-    // where it runs: a site, the chrome web store, the vs code marketplace
     live?: Link;
-    // an x / linkedin post about it
     post?: Link;
-    // set for hackathon builds
     hackathon?: { event: string; result?: string };
     // set when there's a writeup: src/writeups/<slug>.mdx, shown at /projects/<slug>
     writeup?: string;
@@ -23,11 +18,32 @@ export type Project = {
 // Newest first; ties keep the order they're listed in.
 export const PROJECTS: Project[] = [
     {
+        name: "Claude Phone Use",
+        date: "2026-11",
+        description:
+            "Give Claude context from your phone screen to answer questions & carry out tasks autonomously, without switching to the Claude app. Activate through the Control Center. Works on iOS, Android PoC.",
+        stack: ["Swift", "TypeScript", "Kotlin"],
+        github: "https://github.com/alaramartin/claude-phone-use",
+    },
+    {
+        name: "zkReceipt",
+        date: "2026-11",
+        description:
+            "Verify the correct model was served before paying for inference. Pay into escrow on Arc, and EZKL checks the model's proof before releasing funds. Inspired by Anthropic's recent [FlashProve paper](https://www.anthropic.com/research/provable-inference).",
+        stack: ["Solidity", "TypeScript", "Python", "Arc", "zkSNARKs"],
+        github: "https://github.com/alaramartin/zkreceipt",
+    },
+    {
         name: "Dock Cleanup",
         date: "2026-11",
         description:
             "A Mac menu bar app and Raycast extension. Drag a box over icons in your Dock and those apps quit and get removed from it.",
-        stack: ["Swift", "TypeScript", "Raycast API", "macOS Accessibility API"],
+        stack: [
+            "Swift",
+            "TypeScript",
+            "Raycast API",
+            "macOS Accessibility API",
+        ],
         github: "https://github.com/alaramartin/dock-cleanup",
         live: {
             label: "raycast store",
@@ -136,7 +152,10 @@ export const PROJECTS: Project[] = [
         description: "My first ever personal website.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
         github: "https://github.com/alaramartin/website-plain",
-        live: { label: "me.alaramartin.com", href: "https://me.alaramartin.com" },
+        live: {
+            label: "me.alaramartin.com",
+            href: "https://me.alaramartin.com",
+        },
     },
     {
         name: "HIPSTER-AI",
@@ -206,3 +225,23 @@ export const linksOf = (p: Project): Link[] => [
     ...(p.live ? [p.live] : []),
     ...(p.post ? [p.post] : []),
 ];
+
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+// Splits a description into plain text and { label, href } links.
+export function descriptionParts(text: string): (string | Link)[] {
+    const parts: (string | Link)[] = [];
+    let last = 0;
+    for (const m of text.matchAll(INLINE_LINK)) {
+        if (m.index > last) parts.push(text.slice(last, m.index));
+        parts.push({ label: m[1], href: m[2] });
+        last = m.index + m[0].length;
+    }
+    if (last < text.length) parts.push(text.slice(last));
+    return parts;
+}
+
+// The description with link syntax removed, for metadata.
+export function plainDescription(text: string): string {
+    return text.replace(INLINE_LINK, "$1");
+}

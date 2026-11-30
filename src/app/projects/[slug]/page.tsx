@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Corners from "../../Corners";
 import Nav from "../../Nav";
-import { formatDate, linksOf, PROJECTS } from "../../data/projects";
+import { formatDate, linksOf, plainDescription, PROJECTS } from "../../data/projects";
 
 // One page per project that has a writeup (src/writeups/<slug>.mdx).
 const withWriteup = PROJECTS.filter((p) => p.writeup);
@@ -21,9 +21,9 @@ export async function generateMetadata({
     const p = bySlug(slug);
     return {
         title: p.name,
-        description: p.description,
+        description: plainDescription(p.description),
         alternates: { canonical: `/projects/${slug}` },
-        openGraph: { type: "article", title: p.name, description: p.description },
+        openGraph: { type: "article", title: p.name, description: plainDescription(p.description) },
     };
 }
 

@@ -1,7 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { formatDate, linksOf, type Project } from "../data/projects";
+import {
+    descriptionParts,
+    formatDate,
+    linksOf,
+    type Project,
+} from "../data/projects";
 
 // One line per project; click it and the details slide open underneath.
 export default function Row({ project: p }: { project: Project }) {
@@ -58,7 +63,23 @@ export default function Row({ project: p }: { project: Project }) {
                                 </a>
                             ))}
                         </p>
-                        <p className="mt-3 max-w-md">{p.description}</p>
+                        <p className="mt-3 max-w-md">
+                            {descriptionParts(p.description).map((part, i) =>
+                                typeof part === "string" ? (
+                                    part
+                                ) : (
+                                    <a
+                                        key={i}
+                                        href={part.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="link"
+                                    >
+                                        {part.label}
+                                    </a>
+                                ),
+                            )}
+                        </p>
                         {p.writeup && (
                             <p className="mt-3">
                                 <Link
