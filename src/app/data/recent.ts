@@ -15,4 +15,8 @@ export const RECENT: Recent[] = [
         text: "Demoed on-stage at the Paradigm Frontiers conference",
         href: "/hacks",
     },
+    {
+        text: "Joined the Sohn Lab at UCSF working on interp and evals for LLMs in radiology",
+        href: "https://sohnlab.ucsf.edu/research",
+    },
 ];

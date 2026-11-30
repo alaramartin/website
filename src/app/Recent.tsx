@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRightIcon, ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { external } from "./data/contacts";
 import { RECENT } from "./data/recent";
 
 // "Most recently, I:" and the two things under it, each hung off a short red rule. Every item
-// is a link: the icon after it says whether it stays on this site or opens somewhere else.
+// is a link with the same plain arrow after it, whether it stays on this site or opens elsewhere.
 export default function Recent() {
     return (
         <div>
@@ -12,11 +12,10 @@ export default function Recent() {
             <ul className="mt-2 max-w-md space-y-1">
                 {RECENT.map(({ text, href }) => {
                     const internal = href.startsWith("/");
-                    const Icon = internal ? ArrowRightIcon : ArrowSquareOutIcon;
                     const body = (
                         <>
                             {text}
-                            <Icon size="0.8em" className="recent-icon" />
+                            <ArrowRightIcon size="0.8em" className="recent-icon" />
                         </>
                     );
                     return (
