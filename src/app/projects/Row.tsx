@@ -8,6 +8,7 @@ import {
     projectSlug,
     type Project,
 } from "../data/projects";
+import MediaStrip from "./MediaStrip";
 
 // One line per project; click it and the details slide open underneath.
 export default function Row({ project: p }: { project: Project }) {
@@ -78,6 +79,7 @@ export default function Row({ project: p }: { project: Project }) {
                                 </a>
                             ))}
                         </p>
+                        {p.media?.length ? <MediaStrip media={p.media} /> : null}
                         <p className="mt-3 max-w-md">
                             {descriptionParts(p.description).map((part, i) =>
                                 typeof part === "string" ? (

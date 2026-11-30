@@ -264,6 +264,47 @@ body {
     color: rgb(var(--accent-rgb));
 }
 
+/* /projects thumbnails: a smaller play button, and the dimmed page behind an expanded one */
+.media-play {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding-left: 1px;
+}
+
+/* inset, so the sideways-scrolling row doesn't clip it */
+.media-thumb:focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: -2px;
+}
+
+.media-arrow {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--background) 85%, transparent);
+    color: var(--foreground);
+    transform: translateY(-50%);
+    transition: color 0.15s;
+    cursor: pointer;
+}
+
+.media-arrow:hover {
+    color: rgb(var(--accent-rgb));
+}
+
+.media-arrow:focus-visible {
+    outline: 1.5px solid rgba(var(--accent-rgb), 0.6);
+    outline-offset: 2px;
+}
+
+.media-dim {
+    background: rgb(0 0 0 / 0.6);
+}
+
 /* /projects: rows that slide open in place; the name goes red on hover and gets the dotted line when open */
 .index-name {
     transition: color 0.15s;

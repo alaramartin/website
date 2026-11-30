@@ -1,3 +1,5 @@
+import type { Media } from "../hacks/hacks";
+
 export type Link = { label: string; href: string };
 
 export type Project = {
@@ -14,6 +16,11 @@ export type Project = {
     // the slug of this project's writeup (src/writeups/<slug>.mdx): adds "Read the writeup" to
     // its row, and its links to the writeup page
     writeup?: string;
+    // pictures and videos shown as small thumbnails under the links, three in view and the rest
+    // a sideways scroll away; files go in
+    // public/projects/, e.g. { type: "image", src: "/projects/dock-cleanup.png", alt: "…" }.
+    // For a video, `poster` is the still shown before it plays (its first frame if left out).
+    media?: Media[];
 };
 
 // Newest first; ties keep the order they're listed in.
@@ -25,6 +32,18 @@ export const PROJECTS: Project[] = [
             "Give Claude context from your phone screen to answer questions & carry out tasks autonomously, without switching to the Claude app. Activate through the Control Center. Works on iOS, Android PoC.",
         stack: ["Swift", "TypeScript", "Kotlin"],
         github: "https://github.com/alaramartin/claude-phone-use",
+        media: [
+            {
+                type: "video",
+                src: "/projects/claude-phone-android.mp4",
+                alt: "Android Demo",
+            },
+            {
+                type: "video",
+                src: "/projects/claude-phone-ios.mp4",
+                alt: "iOS Demo",
+            },
+        ],
     },
     {
         name: "zkReceipt",
@@ -157,6 +176,13 @@ export const PROJECTS: Project[] = [
             label: "me.alaramartin.com",
             href: "https://me.alaramartin.com",
         },
+        media: [
+            {
+                type: "image",
+                src: "/projects/website.png",
+                alt: "Website screenshot",
+            },
+        ],
     },
     {
         name: "HIPSTER-AI",
