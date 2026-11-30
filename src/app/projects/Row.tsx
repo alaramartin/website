@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
     descriptionParts,
     formatDate,
     linksOf,
+    projectSlug,
     type Project,
 } from "../data/projects";
 
@@ -12,9 +13,23 @@ import {
 export default function Row({ project: p }: { project: Project }) {
     const [open, setOpen] = useState(false);
     const panel = useId();
+    const id = projectSlug(p.name);
+    const row = useRef<HTMLLIElement>(null);
+
+    // Linked to as /projects#<id>: open this row and bring it into view.
+    useEffect(() => {
+        const openIfLinked = () => {
+            if (decodeURIComponent(window.location.hash.slice(1)) !== id) return;
+            setOpen(true);
+            row.current?.scrollIntoView({ block: "center" });
+        };
+        openIfLinked();
+        window.addEventListener("hashchange", openIfLinked);
+        return () => window.removeEventListener("hashchange", openIfLinked);
+    }, [id]);
 
     return (
-        <li className="index-row" data-open={open}>
+        <li ref={row} id={id} className="index-row" data-open={open}>
             <button
                 onClick={() => setOpen((o) => !o)}
                 aria-expanded={open}

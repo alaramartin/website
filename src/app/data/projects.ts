@@ -210,6 +210,14 @@ export const PROJECTS: Project[] = [
     },
 ];
 
+// "Claude Phone Use" → "claude-phone-use": the row's id on /projects, so /projects#claude-phone-use
+// opens with that project expanded.
+export const projectSlug = (name: string) =>
+    name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
 // "2025-10" → "oct 2025"
 export const formatDate = (date: string) =>
     new Date(`${date}-01T00:00:00Z`)
