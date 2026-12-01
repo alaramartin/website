@@ -119,6 +119,27 @@ export const HACKS: Hack[] = [
         ],
     },
     {
+        date: "2026-09",
+        event: "cursor/grokbot build night",
+        result: "top 10",
+        caption:
+            "In a challenge to build the most useless product, we built Study Helper, a Chrome extension that immediately redirects any attempts to search Canvas to multiple self-scrolling Instagram, X, and YouTube Shorts windows.",
+        media: [
+            {
+                type: "image",
+                src: "/hacks/grokbot.png",
+                alt: "Study Helper Demo",
+            },
+        ],
+        aspect: "3/2",
+        links: [
+            {
+                label: "github",
+                href: "https://github.com/alaramartin/cursor-spacexai-project",
+            },
+        ],
+    },
+    {
         date: "2026-05",
         event: "nozomio",
         result: "best use of tensorlake",
