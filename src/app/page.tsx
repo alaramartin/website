@@ -4,37 +4,34 @@ import Corners from "./Corners";
 import Headline from "./Headline";
 import Nav from "./Nav";
 import Whale from "./Whale";
-import { SITE_URL, SOCIAL_URLS } from "./site";
+import { SITE_URL } from "./site";
+import JsonLd, { PERSON, PERSON_REF } from "./JsonLd";
+import { NAME } from "./data/profile";
 import Recent from "./Recent";
 
 export const metadata: Metadata = {
-    alternates: { canonical: "/" },
-    description:
-        "I study Applied Math and Data Science at UC Berkeley. I also build things and win hackathons.",
+    alternates: {
+        canonical: "/",
+        types: { "application/rss+xml": [{ url: "/feed.xml", title: NAME }] },
+    },
 };
 
-// Tells search engines who the site is about and which profiles are the same person.
 const JSON_LD = {
-    "@context": "https://schema.org",
     "@graph": [
         {
-            "@type": "Person",
-            "@id": `${SITE_URL}/#person`,
-            name: "Alara Martin",
+            "@type": "ProfilePage",
+            "@id": `${SITE_URL}/#profile`,
             url: SITE_URL,
-            image: `${SITE_URL}/opengraph-image.png`,
-            jobTitle: "Student",
-            affiliation: {
-                "@type": "CollegeOrUniversity",
-                name: "University of California, Berkeley",
-            },
-            sameAs: SOCIAL_URLS,
+            name: NAME,
+            mainEntity: PERSON,
         },
         {
             "@type": "WebSite",
-            name: "Alara Martin",
+            "@id": `${SITE_URL}/#website`,
+            name: NAME,
             url: SITE_URL,
-            author: { "@id": `${SITE_URL}/#person` },
+            author: PERSON_REF,
+            about: PERSON_REF,
         },
     ],
 };
@@ -56,12 +53,7 @@ function SectionGap() {
 export default function Home() {
     return (
         <main className="relative h-dvh overflow-hidden">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
-                }}
-            />
+            <JsonLd data={JSON_LD} />
             <Whale />
             <Nav />
 

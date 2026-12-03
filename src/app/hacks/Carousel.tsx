@@ -46,7 +46,6 @@ function VideoSlide({ video }: { video: Video }) {
     );
 }
 
-// Swipeable on phones, arrows on hover on desktop, dots underneath.
 export default function Carousel({
     media,
     aspect = "16/10",

@@ -1,4 +1,3 @@
-// The ways to reach Alara, in the order me.alaramartin.com/contact lists them.
 export type Contact = { label: string; handle: string; href: string };
 
 export const CONTACTS: Contact[] = [

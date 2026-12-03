@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { formatWriteupDate, type Writeup } from "../data/writeups";
 
-// The writeups, two to a row above the project list. Each box is one link to the writeup; a long
-// description is cut off with an ellipsis after two lines.
 export default function WriteupGrid({ writeups }: { writeups: Writeup[] }) {
     if (!writeups.length) return null;
     return (

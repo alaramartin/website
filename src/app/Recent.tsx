@@ -3,8 +3,6 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { external } from "./data/contacts";
 import { RECENT } from "./data/recent";
 
-// "Most recently, I:" and the two things under it, each hung off a short red rule. Every item
-// is a link with the same plain arrow after it, whether it stays on this site or opens elsewhere.
 export default function Recent() {
     return (
         <div>

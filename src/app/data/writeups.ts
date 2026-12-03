@@ -9,10 +9,16 @@ import path from "node:path";
 //       title: "How I built X",
 //       date: "2026-11-30",
 //       description: "One or two sentences for the box on /projects.",
+//       updated: "2026-12-15", // optional: the last real edit, if it's later than `date`
 //   };
 //
 // The file name is the slug, and the writeup lives at /projects/<slug>.
-export type WriteupMeta = { title: string; date: string; description: string };
+export type WriteupMeta = {
+    title: string;
+    date: string;
+    description: string;
+    updated?: string;
+};
 export type Writeup = WriteupMeta & { slug: string };
 
 const DIR = path.join(process.cwd(), "src/writeups");

@@ -73,7 +73,7 @@ body {
     --whale-pleat: #5c3a41;
 }
 
-/* adjective links: an out-arrow appears to the right on hover, nothing else changes */
+/* adjective links: an out-arrow appears on hover */
 .adj-icon {
     display: inline-block;
     margin-left: 0.15em;
@@ -116,7 +116,7 @@ body {
     background-repeat: repeat-x;
 }
 
-/* ...and a glow behind it breathing while it's the word that opens the fan */
+/* ...and a pulsing glow behind it while it's the word that opens the fan */
 .fan-hint {
     animation: fan-hint 2.4s ease-in-out infinite;
 }
@@ -137,7 +137,7 @@ body {
     }
 }
 
-/* the bottom-left row: theme toggle, then social links, all quiet until hovered */
+/* bottom-left row: theme toggle and social links */
 .corner-icon {
     display: block;
     color: var(--muted);
@@ -158,6 +158,11 @@ body {
     :root {
         --a-gap: 0.17em;
     }
+}
+
+/* keeps the headline's animated letters out of the page text */
+[data-glyph]::before {
+    content: attr(data-glyph);
 }
 
 .a-gap {
@@ -490,8 +495,7 @@ body {
     border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
 }
 
-/* "Most recently, I:" items: hung off a short red rule, with an icon after saying where the
-   link goes. On hover the text turns red, the rule stretches and the icon steps forward. */
+/* "Most recently, I:" items */
 .recent-item {
     position: relative;
     display: inline-block;
@@ -533,8 +537,7 @@ body {
     transform: translateX(0.15em);
 }
 
-/* /projects: a box per writeup above the project list, rounded like the /hacks media. On hover it
-   lifts a little and the border and title go red. */
+/* /projects: writeup boxes */
 .writeup-box {
     display: flex;
     flex-direction: column;

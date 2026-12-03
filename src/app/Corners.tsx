@@ -2,7 +2,6 @@ import DarkModeToggle from "./DarkModeToggle";
 import Socials from "./Socials";
 import Time from "./Time";
 
-// The theme toggle and socials in the bottom-left, the time in the bottom-right.
 export default function Corners() {
     return (
         <>

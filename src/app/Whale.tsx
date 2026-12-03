@@ -11,8 +11,7 @@ import {
 } from "./whale/whaleInk";
 import { createWhalePod, type Rect } from "./whale/whalePodSim";
 
-// One ink humpback roaming the whole screen, steering around anything marked data-whale-avoid.
-// Swimming comes from whale/whalePodSim.ts (copied from me.alaramartin.com's contact page).
+// Steers around anything marked data-whale-avoid.
 
 const SPEED = 55; // px per second
 const STRIDE_BODY_LENGTHS = 0.7;

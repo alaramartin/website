@@ -8,8 +8,8 @@ import {
 } from "react";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 
-// The name, then the adjectives from me.alaramartin.com's NameCircle. Each one is split into its
-// leading letter ("A" or "a", which only flips when the case changes) and the rest, which spins.
+// Each word is split into its leading letter ("A" or "a", which only flips when the case changes)
+// and the rest, which spins.
 const NAME = "Alara Martin.";
 const ADJECTIVES = ["programmer", "hacker", "photographer", "student"];
 const WORDS = [NAME, ...ADJECTIVES];
@@ -165,7 +165,7 @@ function Prism({
 }: {
     turns: number;
     left?: string;
-    // hides the whole prism from screen readers and crawlers' accessible text
+    // hides the whole prism from screen readers
     hidden?: boolean;
     children: (k: number, front: boolean) => React.ReactNode;
 }) {
@@ -209,10 +209,13 @@ function AdjLink({
     word,
     focusable,
     onHold,
+    glyph,
 }: {
     word: string;
     focusable: boolean;
     onHold?: (held: boolean) => void;
+    // draw the word from data-glyph (the fanned cards keep it as text)
+    glyph?: boolean;
 }) {
     return (
         <a
@@ -225,7 +228,7 @@ function AdjLink({
             onPointerEnter={() => onHold?.(true)}
             onPointerLeave={() => onHold?.(false)}
         >
-            {word}
+            {glyph ? <span data-glyph={word} /> : word}
             <ArrowSquareOutIcon size="0.27em" className="adj-icon" />
         </a>
     );
@@ -507,23 +510,21 @@ export default function Headline() {
                             openFan();
                     }}
                 >
-                    {/* The name as plain text, for screen readers and search engines. The
-                        animated letters below are hidden from them. */}
+                    {/* The name for screen readers and search engines; the animated letters
+                        below use data-glyph. */}
                     <span className="sr-only">Alara Martin</span>
                     <span
                         ref={upperRef}
                         aria-hidden
+                        data-glyph="A"
                         className="invisible absolute whitespace-pre"
-                    >
-                        A
-                    </span>
+                    />
                     <span
                         ref={lowerRef}
                         aria-hidden
+                        data-glyph="a"
                         className="invisible absolute whitespace-pre"
-                    >
-                        a
-                    </span>
+                    />
 
                     {/* One dotted underline (and glow) under the whole name while it's the anchor,
                         so the dots run unbroken across the "A" and the rest. The glow stops once
@@ -538,7 +539,7 @@ export default function Headline() {
                         }}
                     />
                     <Prism turns={caseFlips(step)} hidden>
-                        {(k) => (k % 2 === 0 ? "A" : "a")}
+                        {(k) => <span data-glyph={k % 2 === 0 ? "A" : "a"} />}
                     </Prism>
                     <Prism
                         turns={step}
@@ -548,14 +549,13 @@ export default function Headline() {
                             const i = faces[k];
                             if (i === null) return null;
                             return i === 0 ? (
-                                <span aria-hidden data-fan-trigger>
-                                    {rest(i)}
-                                </span>
+                                <span aria-hidden data-fan-trigger data-glyph={rest(i)} />
                             ) : (
                                 <AdjLink
                                     word={WORDS[i]}
                                     focusable={front}
                                     onHold={setPaused}
+                                    glyph
                                 />
                             );
                         }}
@@ -583,8 +583,7 @@ export default function Headline() {
                     />
                 </h1>
 
-                {/* data-nosnippet: the cards have no real space after "a", so search
-                    snippets would read them as "aprogrammer; ahacker". */}
+                {/* data-nosnippet keeps the cards out of search snippets. */}
                 <ul aria-hidden={!fanned} data-nosnippet>
                     {WORDS.map((word, i) => {
                         const d = slot(i);
@@ -609,10 +608,11 @@ export default function Headline() {
                                 }}
                             >
                                 {i === 0 ? (
-                                    <span className="dotted">{word}</span>
+                                    <span className="dotted" data-glyph={word} />
                                 ) : (
                                     <>
-                                        a<span className="a-gap" />
+                                        <span data-glyph="a" />
+                                        <span className="a-gap" />
                                         <AdjLink
                                             word={word}
                                             focusable={shown}

@@ -71,6 +71,18 @@ export const PROJECTS: Project[] = [
         },
     },
     {
+        name: "Menubar Todo",
+        date: "2026-10",
+        description:
+            "A tiny to-do list in the Mac menu bar. Your one top goal sits in the middle of the menu bar, so it's always in view.",
+        stack: ["Swift", "AppKit", "SwiftUI", "macOS Accessibility API"],
+        github: "https://github.com/alaramartin/menubar-todo",
+        live: {
+            label: "download",
+            href: "https://github.com/alaramartin/menubar-todo/releases/latest",
+        },
+    },
+    {
         name: "Yet Another Personal Website",
         date: "2026-10",
         description: "My current personal website.",
@@ -254,7 +266,6 @@ export const formatDate = (date: string) =>
         })
         .toLowerCase();
 
-// github first, then wherever it runs, then the post
 export const linksOf = (p: Project): Link[] => [
     { label: "github", href: p.github },
     ...(p.live ? [p.live] : []),

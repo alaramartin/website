@@ -6,6 +6,8 @@ export type Hack = {
     // "2025-10" or "2025-10-12"
     date: string;
     event: string;
+    // what was built there, e.g. "ORIGIN"; names the entry in the page's structured data
+    project?: string;
     // e.g. "1st place", "best use of ai": shown in red
     result?: string;
     caption: string;
@@ -20,6 +22,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-10",
         event: "paradigm frontiers",
+        project: "Tab",
         caption:
             "Built Tab, an autocomplete for your entire Mac. It predicts your next action using TypeSafe's Jev and pays in one keypress on Tempo.",
         media: [
@@ -45,6 +48,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-10",
         event: "b@bhacks 2.0",
+        project: "Cash Cow",
         result: "2nd most creative",
         caption:
             "Cash Cow: an accountability platform where users stake AUSD on their own deadlines and others bet on the outcome. AI agents verify task completion directly from GitHub and Canvas.",
@@ -71,6 +75,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-09",
         event: "mantisgrid ai infrastructure",
+        project: "ORIGIN",
         result: "1st place grand prize",
         caption:
             "ORIGIN: a root-cause analysis agent for GPU cluster failures that builds a dependency graph from raw telemetry. Beat the sponsor's solution at $0 inference cost.",
@@ -96,6 +101,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-09",
         event: "live models by visko",
+        project: "SafePath",
         result: "2nd place overall",
         caption:
             "SafePath: a Next.js/FastAPI tool that renders any walking route as night-time video, fusing OpenStreetMap routing, Mapillary imagery, streetlight outages, and weather.",
@@ -121,6 +127,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-09",
         event: "cursor/grokbot build night",
+        project: "Study Helper",
         result: "top 10",
         caption:
             "In a challenge to build the most useless product, we built Study Helper, a Chrome extension that immediately redirects any attempts to search Canvas to multiple self-scrolling Instagram, X, and YouTube Shorts windows.",
@@ -142,6 +149,7 @@ export const HACKS: Hack[] = [
     {
         date: "2026-05",
         event: "nozomio",
+        project: "UX Agent",
         result: "best use of tensorlake",
         caption:
             "UX Agent: an AI agent pipeline that watches real PostHog feature analytics and autonomously ships UI updates informed by real user data.",

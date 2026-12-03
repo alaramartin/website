@@ -25,9 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { url: `${SITE_URL}/projects`, lastModified: projects, priority: 0.8 },
         { url: `${SITE_URL}/hacks`, lastModified: hacks, priority: 0.8 },
         { url: `${SITE_URL}/contact`, priority: 0.5 },
+        { url: `${SITE_URL}/resume`, priority: 0.6 },
         ...(await getWriteups()).map((w) => ({
             url: `${SITE_URL}/projects/${w.slug}`,
-            lastModified: new Date(w.date),
+            lastModified: new Date(w.updated ?? w.date),
             priority: 0.7,
         })),
     ];

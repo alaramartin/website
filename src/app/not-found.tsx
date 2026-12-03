@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     robots: { index: false },
 };
 
-// Same frame as the homepage, with just the 404 in the middle. It sits a little above true
-// centre (top 45%) because the navbar weighs down the top and makes dead centre look low.
+// top 45%, not 50%: the nav weighs down the top and makes dead centre look low.
 export default function NotFound() {
     return (
         <main className="relative h-dvh overflow-hidden">

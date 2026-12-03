@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Corners from "../../Corners";
 import Nav from "../../Nav";
+import JsonLd, { PERSON_REF } from "../../JsonLd";
+import { NAME } from "../../data/profile";
 import { linksOf, PROJECTS } from "../../data/projects";
+import { SITE_URL } from "../../site";
 import { formatWriteupDate, getWriteup, writeupSlugs } from "../../data/writeups";
 
 // One page per writeup (src/writeups/<slug>.mdx). If a project points at it with
@@ -21,12 +24,18 @@ export async function generateMetadata({
     return {
         title: meta.title,
         description: meta.description,
-        alternates: { canonical: `/projects/${slug}` },
+        alternates: {
+            canonical: `/projects/${slug}`,
+            types: { "application/rss+xml": [{ url: "/feed.xml", title: NAME }] },
+        },
         openGraph: {
             type: "article",
             title: meta.title,
             description: meta.description,
+            siteName: NAME,
             publishedTime: meta.date,
+            modifiedTime: meta.updated ?? meta.date,
+            authors: [SITE_URL],
         },
     };
 }
@@ -38,8 +47,32 @@ export default async function Writeup({
     const { Body, meta } = await getWriteup(slug);
     const project = PROJECTS.find((p) => p.writeup === slug);
 
+    const url = `${SITE_URL}/projects/${slug}`;
+
     return (
         <main className="relative h-dvh overflow-hidden">
+            <JsonLd
+                data={{
+                    "@type": "BlogPosting",
+                    "@id": url,
+                    url,
+                    mainEntityOfPage: url,
+                    headline: meta.title,
+                    description: meta.description,
+                    datePublished: meta.date,
+                    dateModified: meta.updated ?? meta.date,
+                    author: { ...PERSON_REF, "@type": "Person", name: NAME, url: SITE_URL },
+                    publisher: PERSON_REF,
+                    image: `${SITE_URL}/opengraph-image.png`,
+                    ...(project && {
+                        about: {
+                            "@type": "SoftwareSourceCode",
+                            name: project.name,
+                            codeRepository: project.github,
+                        },
+                    }),
+                }}
+            />
             <div className="feed-fade no-scrollbar absolute inset-0 overflow-y-auto">
                 <article className="mx-auto max-w-2xl px-8 pt-24 pb-24 sm:pt-20">
                     <Link

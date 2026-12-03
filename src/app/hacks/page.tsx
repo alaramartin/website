@@ -1,14 +1,47 @@
 import type { Metadata } from "next";
 import Corners from "../Corners";
 import Nav from "../Nav";
+import JsonLd, { PERSON_REF } from "../JsonLd";
+import { NAME } from "../data/profile";
+import { SITE_URL } from "../site";
 import Carousel from "./Carousel";
 import { HACKS, type Hack } from "./hacks";
 
+// "1st place grand prize at mantisgrid ai infrastructure; 2nd place overall at …"
+const WINS = HACKS.filter((h) => h.result)
+    .map((h) => `${h.result} at ${h.event}`)
+    .join("; ");
+
 export const metadata: Metadata = {
     title: "Hacks",
-    description:
-        "Hackathons I've attended, and won.",
+    description: `Hackathons ${NAME} has built at and won: ${WINS}.`,
     alternates: { canonical: "/hacks" },
+};
+
+const JSON_LD = {
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}/hacks`,
+    url: `${SITE_URL}/hacks`,
+    name: `Hackathons by ${NAME}`,
+    author: PERSON_REF,
+    about: PERSON_REF,
+    mainEntity: {
+        "@type": "ItemList",
+        itemListElement: HACKS.map((h, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+                "@type": "CreativeWork",
+                name: h.project ? `${h.project} (${h.event})` : h.event,
+                description: h.caption,
+                dateCreated: h.date,
+                creator: PERSON_REF,
+                ...(h.result && { award: `${h.result}, ${h.event}` }),
+                ...(h.links[0] && { url: h.links[0].href }),
+                ...(h.media[0]?.type === "image" && { image: `${SITE_URL}${h.media[0].src}` }),
+            },
+        })),
+    },
 };
 
 // "2025-10" → "oct 2025"
@@ -70,7 +103,8 @@ function Post({ hack }: { hack: Hack }) {
 export default function Hacks() {
     return (
         <main className="relative h-dvh overflow-hidden">
-            <h1 className="sr-only">Hacks</h1>
+            <JsonLd data={JSON_LD} />
+            <h1 className="sr-only">Hackathons by {NAME}</h1>
             <div className="feed-fade no-scrollbar absolute inset-0 overflow-y-auto">
                 <div className="mx-auto max-w-xl px-8 sm:px-4 pt-14 pb-20">
                     {HACKS.map((hack) => (

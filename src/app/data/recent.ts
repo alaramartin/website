@@ -1,9 +1,6 @@
-// The "Most recently, I:" list on the homepage. Keep it to two lines:
-// one personal project, then one win or contribution that isn't a personal project.
-// Each line finishes the sentence "Most recently, I ...". `href` can be a page on this
-// site or a full URL (GitHub, a live link, a post), which opens in a new tab. To open
-// /projects with one project already expanded, use "/projects#<name in lowercase, dashes for
-// spaces>", e.g. "/projects#claude-phone-use".
+// Each line finishes the sentence "Most recently, I ...". `href` can be a page on this site or a
+// full URL, which opens in a new tab. "/projects#<slug>" opens /projects with that project
+// expanded, e.g. "/projects#claude-phone-use".
 export type Recent = { text: string; href: string };
 
 export const RECENT: Recent[] = [

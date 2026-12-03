@@ -1,5 +1,5 @@
-// Swimming for the contact page's pair of whales. Deliberately DOM-free (and import-free):
-// WhalePod.tsx feeds it measured layout and reads back poses, and it can be simulated headless.
+// DOM-free and import-free: Whale.tsx feeds it measured layout and reads back poses, and
+// video/og simulates it headless.
 //
 // The whales are flat side-view drawings, so they never turn around on screen (that would mean
 // flipping the drawing). Instead the pair makes crossings: enter from one side, swim across, leave
@@ -15,7 +15,7 @@
 // frame by frame, so their movement is smooth by construction.
 //
 // Along the way the pair keeps changing how it swims together: the overall speed drifts, and every
-// few seconds they ease into a new arrangement — one ahead or behind, above or below, closer or
+// few seconds they ease into a new arrangement: one ahead or behind, above or below, closer or
 // looser. Swapping who's on top happens only once one whale is clearly ahead, so they pass over
 // or under each other rather than through.
 
@@ -51,10 +51,10 @@ export type CrossingStyle = "wave" | "swoop" | "arc" | "fallback";
 
 type Whale = PodWhale & {
     strokeFactor: number;
-    vx: number; // smoothed velocity, px/s — the body points along this
+    vx: number; // smoothed velocity, px/s; the body points along this
     vy: number;
     accel: number; // smoothed change in speed, px/s²
-    pitchVel: number; // rad/s — tilt follows its target through a smooth spring, not a hard rate cap
+    pitchVel: number; // rad/s; tilt follows its target through a spring
     baseLen: number; // unscaled drawing size, px
     baseH: number;
     targetScale: number; // scale the layout calls for; `scale` eases toward it
@@ -71,7 +71,7 @@ const TUNING = {
     pitchTau: 0.22, // seconds for a whale's tilt to settle onto a new heading (a smooth spring, no ticking)
     maxPitchAccelDeg: 120, // cap on how quickly tilting itself can start or stop, degrees per second²
     spacingTau: 0.6, // seconds for extra spacing between the two whales to ease in or out
-    minTurnRadius: 0.6, // body lengths — bends slow the pair and drawn tilt is rate-capped, so this can be fairly tight
+    minTurnRadius: 0.6, // body lengths; bends slow the pair and drawn tilt is rate-capped, so this can be fairly tight
     clearance: 0.08, // body lengths of open water kept between the pair and any text
     sampleStep: 4, // px between samples of the planned curve
     waypointSpacing: [200, 420], // px between waypoints along x
@@ -176,7 +176,6 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
     const lateralReach = () => (TUNING.centreRange + TUNING.lateralRange / 2) * avgH();
     const offscreenMargin = () => maxLen() * (0.5 + TUNING.alongRange / 2) + lateralReach() + 24;
 
-    // ---- planning ---------------------------------------------------------------------------
 
     // Room the pair needs around its path point when the path is tilted by `angle`.
     const padding = (angle: number) => {
@@ -506,7 +505,6 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
         return true;
     }
 
-    // ---- motion -----------------------------------------------------------------------------
 
     function pathAt(s: number) {
         const p = path!;
@@ -655,7 +653,7 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
             const t = targets[i];
             if (dt > 0 && Math.hypot(t.x - w.x, t.y - w.y) / dt < cruise * 5) {
                 // A whale points where it's going: the body angle follows its own smoothed velocity
-                // (whatever moves it — path, formation shifts, spacing), at a capped turning rate.
+                // (from the path, formation shifts or spacing), at a capped turning rate.
                 const k = 1 - Math.exp(-dt / 0.25);
                 w.vx += ((t.x - w.x) / dt - w.vx) * k;
                 w.vy += ((t.y - w.y) / dt - w.vy) * k;
@@ -664,8 +662,8 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
                 const heading =
                     dir * w.vx > 1 ? clamp(Math.atan2(dir * w.vy, dir * w.vx), -maxPitch, maxPitch) : tiltAt(t.tx, t.ty);
                 // Tilt follows the heading through a critically damped spring with capped turning speed
-                // and turning acceleration. (A plain rate cap ticks back and forth whenever the target
-                // wobbles near the cap — that was the jitter on some turns.)
+                // and turning acceleration. A plain rate cap ticks back and forth whenever the target
+                // wobbles near the cap.
                 const maxRate = (TUNING.maxPitchRateDeg * Math.PI) / 180;
                 const maxAngAccel = (TUNING.maxPitchAccelDeg * Math.PI) / 180;
                 const omega = 2 / TUNING.pitchTau;
@@ -704,7 +702,7 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
 
     function startCrossing() {
         if (!plan()) {
-            // Nowhere to swim right now (tiny or crowded screen): try again soon — very soon if the window
+            // Nowhere to swim right now (tiny or crowded screen): try again soon, very soon if the window
             // is being resized, so the whales don't sit out of sight.
             pauseUntil = clock + (clock - resizedAt < 5 ? 0.5 : 3);
             return;
@@ -803,7 +801,7 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
 
         if (whales.some((w) => w.visible)) seenThisCrossing = true;
         // Lost from view because the window was resized: don't make them finish an invisible path and
-        // then pause — start a fresh crossing straight away, coming back in from the side they ended up
+        // then pause. Start a fresh crossing straight away, coming back in from the side they ended up
         // past (as if they'd turned around out of sight), or reversing if they were cut off above/below.
         if (seenThisCrossing && resizedAt > crossingStartedAt && whales.every((w) => !w.visible)) {
             const cx = (whales[0].x + whales[1].x) / 2;
@@ -813,7 +811,7 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
             startCrossing();
             return;
         }
-        // Done as soon as both whales have swum out past the far edge — no need to finish the
+        // Done as soon as both whales have swum out past the far edge, without finishing the
         // invisible tail of the path.
         const pastExit = whales.every(
             (w) => !w.visible && (dir > 0 ? w.x - w.len / 2 > W + 0.6 * w.h : w.x + w.len / 2 < -0.6 * w.h),
@@ -825,7 +823,6 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
         }
     }
 
-    // ---- lifecycle --------------------------------------------------------------------------
 
     function setLayout(layout: PodLayout) {
         if (ready && (layout.width !== W || layout.height !== H)) resizedAt = clock;
@@ -837,7 +834,7 @@ export function createWhalePod(options: { random?: () => number; bodyLengthsPerS
             w.baseLen = layout.lengths[i];
             w.baseH = layout.heights[i];
             w.targetScale = scale;
-            if (first) w.scale = scale; // later size changes (resizes) ease in — see step()
+            if (first) w.scale = scale; // later size changes (resizes) ease in; see step()
             w.len = w.baseLen * w.scale;
             w.h = w.baseH * w.scale;
         });

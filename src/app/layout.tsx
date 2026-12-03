@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL } from "./site";
+import { NAME, SUMMARY } from "./data/profile";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,15 +18,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Alara Martin", template: "%s · Alara Martin" },
-  description:
-    "My personal website.",
-  authors: [{ name: "Alara Martin", url: SITE_URL }],
+  title: { default: NAME, template: `%s · ${NAME}` },
+  description: SUMMARY,
+  applicationName: NAME,
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: NAME }] } },
   openGraph: {
     type: "website",
-    siteName: "Alara Martin",
+    siteName: NAME,
     locale: "en_US",
-    // Rendered by video/og (the whale swimming round the name); the OG image is a frame from it.
+    // Rendered by video/og; the OG image is a frame from it.
     videos: [{ url: `${SITE_URL}/og.mp4`, type: "video/mp4", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", creator: "@alara_martin_" },

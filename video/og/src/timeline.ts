@@ -6,7 +6,7 @@ export const W = 1200;
 export const H = 630;
 export const FPS = 30;
 
-export const NAME_PX = 124; // the old OG image's name was ~155px
+export const NAME_PX = 124;
 export const WHALE_PX = 177; // the site's whale, before the sim scales it to the frame
 const SIZE_SCALE = 1.8; // the sim shrinks whales to 0.7× on a 630px-tall frame; bring it back up
 const SPEED = 67; // px/s at full size, before the sim scales it with the whale (≈84 px/s on screen); the site uses 55

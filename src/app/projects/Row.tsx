@@ -10,7 +10,6 @@ import {
 } from "../data/projects";
 import MediaStrip from "./MediaStrip";
 
-// One line per project; click it and the details slide open underneath.
 export default function Row({ project: p }: { project: Project }) {
     const [open, setOpen] = useState(false);
     const panel = useId();
@@ -56,7 +55,6 @@ export default function Row({ project: p }: { project: Project }) {
                     {p.stack.slice(0, 3).join(", ").toLowerCase()}
                     {p.stack.length > 3 && ", …"}
                 </span>
-                {/* a plus that becomes a minus when the row is open */}
                 <span aria-hidden className="index-plus text-lg">
                     {open ? "\u2212" : "+"}
                 </span>
