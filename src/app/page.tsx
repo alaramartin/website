@@ -36,15 +36,18 @@ const JSON_LD = {
     ],
 };
 
-// The space between the sections under the headline: 3.5rem, which the fanned-out headline eats
-// into (evenly, down to 1.5rem each) before it pushes them down. --fan-drop is set by Headline,
+// The space between the sections under the headline: 1rem plus --section-gap (2.5rem, less on short
+// phones), which the fanned-out headline eats into (evenly, down to 1rem each) before it pushes
+// them down. --fan-drop is set by Headline,
 // and Headline counts the [data-fan-slack] part as room it can use.
 function SectionGap() {
     return (
         <div aria-hidden className="pb-4">
             <div
                 data-fan-slack
-                style={{ height: "max(0px, calc(2.5rem - var(--fan-drop, 0px) / 2))" }}
+                style={{
+                    height: "max(0px, calc(var(--section-gap, 2.5rem) - var(--fan-drop, 0px) / 2))",
+                }}
             />
         </div>
     );
@@ -57,32 +60,37 @@ export default function Home() {
             <Whale />
             <Nav />
 
-            <div
-                data-whale-avoid
-                className="absolute left-8 right-8 top-[max(6rem,min(32%,calc(100dvh-30rem)))] md:left-[36%] md:right-auto md:top-[max(5rem,calc(45dvh-12rem))]"
-            >
-                <Headline />
-                <p className="mt-6 max-w-md">
-                    I study Applied Math and Data Science at UC Berkeley. I also{" "}
-                    <Link href="/projects" className="link">
-                        build cool projects
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/hacks" className="link">
-                        win hackathons
-                    </Link>
-                    .
-                </p>
+            {/* Phones: centred in the space between the nav and the icons along the bottom, with the
+                gaps between sections closing up on short screens so it all fits. */}
+            <div className="absolute inset-x-8 top-12 bottom-12 flex flex-col justify-center-safe [--section-gap:clamp(0.5rem,40dvh_-_13.5rem,2.5rem)] md:contents md:[--section-gap:2.5rem]">
+                <div
+                    data-whale-avoid
+                    className="relative md:absolute md:left-[36%] md:top-[max(5rem,calc(45dvh-12rem))]"
+                >
+                    <Headline />
+                    <p className="mt-6 max-w-md">
+                        I study Applied Math and Data Science at UC Berkeley. I
+                        also{" "}
+                        <Link href="/projects" className="link">
+                            build cool projects
+                        </Link>{" "}
+                        and{" "}
+                        <Link href="/hacks" className="link">
+                            win hackathons
+                        </Link>
+                        .
+                    </p>
 
-                <SectionGap />
-                <Recent />
-                <SectionGap />
-                <p>
-                    I&apos;m always working on things.{" "}
-                    <Link href="/contact" className="link">
-                        Reach out!
-                    </Link>
-                </p>
+                    <SectionGap />
+                    <Recent />
+                    <SectionGap />
+                    <p>
+                        I&apos;m always working on things.{" "}
+                        <Link href="/contact" className="link">
+                            Reach out!
+                        </Link>
+                    </p>
+                </div>
             </div>
 
             <Corners />
