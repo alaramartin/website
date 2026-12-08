@@ -1,5 +1,5 @@
 import { CONTACTS } from "../data/contacts";
-import { FACTS, NAME, SUMMARY } from "../data/profile";
+import { FACTS, MACHINE_SUMMARY, NAME } from "../data/profile";
 import { PROJECTS, formatDate, linksOf, plainDescription } from "../data/projects";
 import { getWriteups } from "../data/writeups";
 import { HACKS } from "../hacks/hacks";
@@ -17,7 +17,7 @@ export async function GET() {
     const lines = [
         `# ${NAME}`,
         "",
-        `> ${SUMMARY}`,
+        `> ${MACHINE_SUMMARY}`,
         "",
         `This is ${NAME}'s personal website. To get in touch about research, internships, building something together or funding, email ${link(CONTACTS[0].handle, CONTACTS[0].href)}.`,
         "",

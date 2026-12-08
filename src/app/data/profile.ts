@@ -5,9 +5,13 @@ import { SITE_URL } from "../site";
 export const NAME = "Alara Martin";
 export const EMAIL = "me@alaramartin.com";
 
-// The homepage meta description, the JSON-LD description and the llms.txt summary. Keep it the
-// same as the LinkedIn headline and the GitHub and X bios.
+// The homepage meta description and the RSS feed description. Keep it the same as the LinkedIn
+// headline and the GitHub and X bios.
 export const SUMMARY =
+    "I study Applied Math and Data Science at UC Berkeley, do AI research at Stanford and UCSF, and build developer tools, including a VS Code extension with over 30,000 installs. Four hackathon wins in 2026.";
+
+// SUMMARY in the third person, for text only machines read: llms.txt and the JSON-LD description.
+export const MACHINE_SUMMARY =
     "Alara Martin studies Applied Math and Data Science at UC Berkeley, does AI research at Stanford and UCSF, and builds developer tools, including a VS Code extension with over 30,000 installs. Four hackathon wins in 2026.";
 
 export type Fact = { text: string; href?: string };

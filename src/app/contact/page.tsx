@@ -8,7 +8,7 @@ import { SITE_URL } from "../site";
 
 export const metadata: Metadata = {
     title: "Contact",
-    description: `How to reach ${NAME}: email ${EMAIL}, or message on ${CONTACTS.filter(
+    description: `How to reach me: email ${EMAIL}, or message me on ${CONTACTS.filter(
         (c) => c.label !== "Email",
     )
         .map((c) => c.label)
@@ -27,7 +27,7 @@ export default function Contact() {
                     mainEntity: PERSON_REF,
                 }}
             />
-            <h1 className="sr-only">Contact {NAME}</h1>
+            <h1 className="sr-only">Contact me</h1>
             <div className="absolute inset-x-0 top-[30%] mx-auto max-w-2xl px-8">
                 <ul>
                     {CONTACTS.map(({ label, handle, href }) => (

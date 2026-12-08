@@ -11,7 +11,7 @@ import WriteupGrid from "./WriteupGrid";
 
 export const metadata: Metadata = {
     title: "Projects",
-    description: `Projects by ${NAME}: ${PROJECTS.filter((p) => !/website/i.test(p.name))
+    description: `My projects: ${PROJECTS.filter((p) => !/website/i.test(p.name))
         .slice(0, 6)
         .map((p) => p.name)
         .join(", ")} and more, with code on GitHub.`,
@@ -54,7 +54,7 @@ export default async function Projects() {
     return (
         <main className="relative h-dvh overflow-hidden">
             <JsonLd data={JSON_LD} />
-            <h1 className="sr-only">Projects by {NAME}</h1>
+            <h1 className="sr-only">My projects</h1>
             <div className="feed-fade no-scrollbar absolute inset-0 overflow-y-auto">
                 <div className="mx-auto max-w-2xl px-8 pt-24 pb-24 sm:pt-20">
                     <WriteupGrid writeups={writeups} />

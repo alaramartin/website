@@ -14,7 +14,7 @@ const WINS = HACKS.filter((h) => h.result)
 
 export const metadata: Metadata = {
     title: "Hacks",
-    description: `Hackathons ${NAME} has built at and won: ${WINS}.`,
+    description: `Hackathons I've built at and won: ${WINS}.`,
     alternates: { canonical: "/hacks" },
 };
 
@@ -104,7 +104,7 @@ export default function Hacks() {
     return (
         <main className="relative h-dvh overflow-hidden">
             <JsonLd data={JSON_LD} />
-            <h1 className="sr-only">Hackathons by {NAME}</h1>
+            <h1 className="sr-only">My hackathons</h1>
             <div className="feed-fade no-scrollbar absolute inset-0 overflow-y-auto">
                 <div className="mx-auto max-w-xl px-8 sm:px-4 pt-14 pb-20">
                     {HACKS.map((hack) => (

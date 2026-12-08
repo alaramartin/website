@@ -6,7 +6,7 @@ import {
     KNOWS_ABOUT,
     NAME,
     PERSON_ID,
-    SUMMARY,
+    MACHINE_SUMMARY,
 } from "./data/profile";
 import { SITE_URL, SOCIAL_URLS } from "./site";
 
@@ -20,7 +20,7 @@ export const PERSON = {
     url: SITE_URL,
     email: `mailto:${EMAIL}`,
     image: `${SITE_URL}/opengraph-image.png`,
-    description: SUMMARY,
+    description: MACHINE_SUMMARY,
     jobTitle: "Student researcher",
     affiliation: AFFILIATIONS,
     alumniOf: ALUMNI_OF,
