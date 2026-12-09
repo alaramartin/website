@@ -573,3 +573,14 @@ body {
     outline: 1.5px solid rgba(var(--accent-rgb), 0.6);
     outline-offset: 2px;
 }
+
+/* a project's highlight ("31,000 users"), next to its name in a /projects row */
+.highlight-pill {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    color: rgb(var(--accent-rgb));
+    background: rgba(var(--accent-rgb), 0.1);
+    line-height: 1.4;
+    white-space: nowrap;
+}

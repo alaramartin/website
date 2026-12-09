@@ -13,6 +13,12 @@ export type Project = {
     live?: Link;
     post?: Link;
     hackathon?: { event: string; result?: string };
+    // a short claim shown as a pill next to the name, e.g. "coauthored paper"
+    highlight?: string;
+    // a VS Code extension's "publisher.name": its pill shows the installs from the VS Code
+    // Marketplace and Open VSX added together (see installs.ts), and `highlight` is what it
+    // shows when those can't be fetched
+    extension?: string;
     // the slug of this project's writeup (src/writeups/<slug>.mdx): adds "Read the writeup" to
     // its row, and its links to the writeup page
     writeup?: string;
@@ -203,6 +209,7 @@ export const PROJECTS: Project[] = [
             "Computer vision model for X-ray QA. Built for the Stanford AI Development and Evaluation Lab.",
         stack: ["PyTorch", "Python", "Git"],
         github: "https://github.com/stanfordaide/hipster-ai",
+        highlight: "coauthored paper",
     },
     {
         name: "PKL Viewer",
@@ -217,6 +224,8 @@ export const PROJECTS: Project[] = [
             "JavaScript",
         ],
         github: "https://github.com/alaramartin/pkl-viewer",
+        extension: "alarm.pkl-viewer",
+        highlight: "30,000 users",
         live: {
             label: "vs code marketplace",
             href: "https://marketplace.visualstudio.com/items?itemName=alarm.pkl-viewer",
@@ -229,6 +238,8 @@ export const PROJECTS: Project[] = [
             "View DICOM images and edit metadata side-by-side, right in your VS Code editor.",
         stack: ["TypeScript", "JavaScript", "VS Code API", "HTML/CSS"],
         github: "https://github.com/alaramartin/dicom-viewer",
+        extension: "alarm.dicom-viewer",
+        highlight: "5,000 users",
         live: {
             label: "vs code marketplace",
             href: "https://marketplace.visualstudio.com/items?itemName=alarm.dicom-viewer",

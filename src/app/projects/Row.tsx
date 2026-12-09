@@ -10,6 +10,21 @@ import {
 } from "../data/projects";
 import MediaStrip from "./MediaStrip";
 
+// The stack preview and any highlight pill share the space to the right of the name: take
+// items while the line stays within this many characters, at most three.
+const PREVIEW_CHARS = 40;
+
+function stackPreview(stack: string[], highlight?: string) {
+    const budget = PREVIEW_CHARS - (highlight ? highlight.length + 4 : 0);
+    const shown: string[] = [];
+    for (const item of stack.slice(0, 3)) {
+        if (highlight && [...shown, item].join(", ").length > budget) break;
+        shown.push(item);
+    }
+    const more = shown.length < stack.length;
+    return (shown.join(", ") + (more ? (shown.length ? ", …" : "…") : "")).toLowerCase();
+}
+
 export default function Row({ project: p }: { project: Project }) {
     const [open, setOpen] = useState(false);
     const panel = useId();
@@ -42,18 +57,22 @@ export default function Row({ project: p }: { project: Project }) {
                 >
                     {formatDate(p.date)}
                 </time>
-                <span className="text-lg">
+                <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-lg">
                     <span className="index-name">{p.name}</span>
                     {p.hackathon?.result && (
-                        <span className="ml-2 font-mono text-xs text-[rgb(var(--accent-rgb))]">
+                        <span className="font-mono text-xs text-[rgb(var(--accent-rgb))]">
                             {p.hackathon.result}
+                        </span>
+                    )}
+                    {p.highlight && (
+                        <span className="highlight-pill font-mono sm:ml-1.5 text-xs">
+                            {p.highlight}
                         </span>
                     )}
                 </span>
                 {/* the first few of the stack, on wider screens only */}
                 <span className="hidden font-mono text-xs text-[var(--muted)] opacity-60 sm:block">
-                    {p.stack.slice(0, 3).join(", ").toLowerCase()}
-                    {p.stack.length > 3 && ", …"}
+                    {stackPreview(p.stack, p.highlight)}
                 </span>
                 <span aria-hidden className="index-plus text-lg">
                     {open ? "\u2212" : "+"}

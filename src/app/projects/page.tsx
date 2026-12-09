@@ -6,6 +6,7 @@ import { NAME } from "../data/profile";
 import { PROJECTS, plainDescription, projectSlug } from "../data/projects";
 import { SITE_URL } from "../site";
 import { getWriteups } from "../data/writeups";
+import { withInstallCounts } from "../data/installs";
 import Row from "./Row";
 import WriteupGrid from "./WriteupGrid";
 
@@ -49,8 +50,14 @@ const JSON_LD = {
     },
 };
 
+// fetch the extension install counts again once a day (INSTALLS_REVALIDATE)
+export const revalidate = 86400;
+
 export default async function Projects() {
-    const writeups = await getWriteups();
+    const [writeups, projects] = await Promise.all([
+        getWriteups(),
+        withInstallCounts(PROJECTS),
+    ]);
     return (
         <main className="relative h-dvh overflow-hidden">
             <JsonLd data={JSON_LD} />
@@ -59,7 +66,7 @@ export default async function Projects() {
                 <div className="mx-auto max-w-2xl px-8 pt-24 pb-24 sm:pt-20">
                     <WriteupGrid writeups={writeups} />
                     <ul className={writeups.length ? "mt-12" : ""}>
-                        {PROJECTS.map((p) => (
+                        {projects.map((p) => (
                             <Row key={p.name} project={p} />
                         ))}
                     </ul>
