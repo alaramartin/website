@@ -3,7 +3,7 @@ import Corners from "../Corners";
 import Nav from "../Nav";
 import JsonLd, { PERSON_REF } from "../JsonLd";
 import { NAME } from "../data/profile";
-import { PROJECTS, plainDescription, projectSlug } from "../data/projects";
+import { PROJECTS, liveLinks, plainDescription, projectSlug } from "../data/projects";
 import { SITE_URL } from "../site";
 import { getWriteups } from "../data/writeups";
 import { withInstallCounts } from "../data/installs";
@@ -39,7 +39,7 @@ const JSON_LD = {
                 "@id": `${SITE_URL}/projects#${projectSlug(p.name)}`,
                 name: p.name,
                 description: plainDescription(p.description),
-                url: p.live?.href ?? `${SITE_URL}/projects#${projectSlug(p.name)}`,
+                url: liveLinks(p)[0]?.href ?? `${SITE_URL}/projects#${projectSlug(p.name)}`,
                 codeRepository: p.github,
                 programmingLanguage: p.stack,
                 dateCreated: p.date,

@@ -10,7 +10,8 @@ export type Project = {
     description: string;
     stack: string[];
     github: string;
-    live?: Link;
+    // one link, or a list for a project that lives at more than one address; they show in order
+    live?: Link | Link[];
     post?: Link;
     hackathon?: { event: string; result?: string };
     // a short claim shown as a pill next to the name, e.g. "coauthored paper"
@@ -176,13 +177,21 @@ export const PROJECTS: Project[] = [
     {
         name: "Alternate Website",
         date: "2025-11",
-        description: "A sillier, interactive version of my personal website.",
+        description:
+            "A sillier, interactive version of my personal website. Try typing something! Also, color palette updates automatically based on what song I'm currently listening to, pulled using the Spotify API.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
         github: "https://github.com/alaramartin/alarming-clock",
         live: {
             label: "clock.alaramartin.com",
             href: "https://clock.alaramartin.com",
         },
+        media: [
+            {
+                type: "image",
+                src: "/projects/clock-website.png",
+                alt: "Clock website screenshot",
+            },
+        ],
     },
     {
         name: "Website",
@@ -206,7 +215,7 @@ export const PROJECTS: Project[] = [
         name: "HIPSTER-AI",
         date: "2025-09",
         description:
-            "Computer vision model for X-ray QA. Built for the Stanford AI Development and Evaluation Lab.",
+            "Computer vision model for X-ray quality analysis: Faster-RCNN backbone, finetuned for a keypoint detection task, achieving 1.70mm MPJPE. Built while interning at the Stanford AI Development and Evaluation Lab. Coauthored a paper analyzing the dataset, model development, and results; currently under review for publication at a peer-reviewed journal.",
         stack: ["PyTorch", "Python", "Git"],
         github: "https://github.com/stanfordaide/hipster-ai",
         highlight: "coauthored paper",
@@ -226,10 +235,28 @@ export const PROJECTS: Project[] = [
         github: "https://github.com/alaramartin/pkl-viewer",
         extension: "alarm.pkl-viewer",
         highlight: "30,000 users",
-        live: {
-            label: "vs code marketplace",
-            href: "https://marketplace.visualstudio.com/items?itemName=alarm.pkl-viewer",
-        },
+        live: [
+            {
+                label: "vs code marketplace",
+                href: "https://marketplace.visualstudio.com/items?itemName=alarm.pkl-viewer",
+            },
+            {
+                label: "openvsx",
+                href: "https://open-vsx.org/extension/alarm/pkl-viewer",
+            },
+        ],
+        media: [
+            {
+                type: "image",
+                src: "/projects/pkl-default.png",
+                alt: "PKL Viewer in action; default, pickletools view",
+            },
+            {
+                type: "image",
+                src: "/projects/pkl-full.png",
+                alt: "PKL Viewer in action; full expanded view",
+            },
+        ],
     },
     {
         name: "DICOM Viewer",
@@ -240,10 +267,23 @@ export const PROJECTS: Project[] = [
         github: "https://github.com/alaramartin/dicom-viewer",
         extension: "alarm.dicom-viewer",
         highlight: "5,000 users",
-        live: {
-            label: "vs code marketplace",
-            href: "https://marketplace.visualstudio.com/items?itemName=alarm.dicom-viewer",
-        },
+        live: [
+            {
+                label: "vs code marketplace",
+                href: "https://marketplace.visualstudio.com/items?itemName=alarm.dicom-viewer",
+            },
+            {
+                label: "openvsx",
+                href: "https://open-vsx.org/extension/alarm/dicom-viewer",
+            },
+        ],
+        media: [
+            {
+                type: "image",
+                src: "/projects/dicom-viewer.png",
+                alt: "DICOM Viewer in action",
+            },
+        ],
     },
     {
         name: "AP Score Reveal",
@@ -277,9 +317,12 @@ export const formatDate = (date: string) =>
         })
         .toLowerCase();
 
+export const liveLinks = (p: Project): Link[] =>
+    p.live ? [p.live].flat() : [];
+
 export const linksOf = (p: Project): Link[] => [
     { label: "github", href: p.github },
-    ...(p.live ? [p.live] : []),
+    ...liveLinks(p),
     ...(p.post ? [p.post] : []),
 ];
 

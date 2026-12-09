@@ -71,7 +71,7 @@ export default function Row({ project: p }: { project: Project }) {
                     )}
                 </span>
                 {/* the first few of the stack, on wider screens only */}
-                <span className="hidden font-mono text-xs text-[var(--muted)] opacity-60 sm:block">
+                <span className="index-stack hidden font-mono text-xs text-[var(--muted)] sm:block">
                     {stackPreview(p.stack, p.highlight)}
                 </span>
                 <span aria-hidden className="index-plus text-lg">

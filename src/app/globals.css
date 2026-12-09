@@ -306,6 +306,13 @@ body {
     outline-offset: 2px;
 }
 
+/* the expanded view's arrows, near the screen's edges */
+.media-arrow-edge {
+    position: fixed;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
 .media-dim {
     background: rgb(0 0 0 / 0.6);
 }
@@ -365,8 +372,20 @@ body {
     opacity: 1;
 }
 
+/* the stack preview beside a row's name: hidden while the row is open, since the full stack
+   is listed in the panel */
+.index-stack {
+    opacity: 0.6;
+    transition: opacity 0.15s ease-out;
+}
+
+.index-row[data-open="true"] .index-stack {
+    opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .index-panel {
+    .index-panel,
+    .index-stack {
         transition: none;
     }
 }
