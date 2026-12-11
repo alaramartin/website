@@ -15,7 +15,7 @@ export const EXPERIENCE: Experience[] = [
         orgs: [{ name: "Blockchain at Berkeley", href: "https://blockchain.studentorg.berkeley.edu" }],
     },
     {
-        role: "reviews",
+        role: "project reviews",
         orgs: [{ name: "Hack Club", href: "https://athena.hackclub.com" }],
     },
 ];
