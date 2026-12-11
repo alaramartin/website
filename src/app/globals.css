@@ -603,3 +603,16 @@ body {
     line-height: 1.4;
     white-space: nowrap;
 }
+
+/* the homepage's affiliations step aside while the headline is fanned out over them */
+.affil-strip {
+    transition: opacity 0.25s ease-in-out;
+}
+
+/* touch screens leave room for it instead */
+@media (min-width: 48rem) and (hover: hover) {
+    main:has(.fanned) .affil-strip {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
