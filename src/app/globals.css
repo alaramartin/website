@@ -609,10 +609,42 @@ body {
     transition: opacity 0.25s ease-in-out;
 }
 
+/* the experience block rests with only its label showing (the list hidden below the clip's edge)
+   and slides up as one piece to show the list */
+.affil-slide {
+    transform: translateY(calc(100% - 1lh - var(--gap)));
+    transition: transform 0.35s ease-out;
+}
+.affil-slide[data-open] {
+    transform: none;
+    pointer-events: auto;
+}
+.affil-label {
+    pointer-events: auto;
+}
+.affil-slide[data-settling] a {
+    pointer-events: none;
+}
+.affil-caret {
+    transform: rotate(180deg);
+    transition: transform 0.35s ease-out;
+}
+.affil-slide[data-open] .affil-caret {
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .affil-slide,
+    .affil-caret {
+        transition: none;
+    }
+}
+
 /* touch screens leave room for it instead */
 @media (min-width: 48rem) and (hover: hover) {
     main:has(.fanned) .affil-strip {
         opacity: 0;
-        pointer-events: none;
+    }
+    main:has(.fanned) .affil-strip * {
+        pointer-events: none !important;
     }
 }
