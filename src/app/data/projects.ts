@@ -28,6 +28,8 @@ export type Project = {
     // public/projects/, e.g. { type: "image", src: "/projects/dock-cleanup.png", alt: "…" }.
     // For a video, `poster` is the still shown before it plays (its first frame if left out).
     media?: Media[];
+    // listed under "extras" at the bottom of /projects, folded away until it's opened
+    extra?: boolean;
 };
 
 // Newest first; ties keep the order they're listed in.
@@ -79,6 +81,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Menubar Todo",
+        extra: true,
         date: "2026-10",
         description:
             "A tiny to-do list in the Mac menu bar. Your one top goal sits in the middle of the menu bar, so it's always in view.",
@@ -91,6 +94,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Yet Another Personal Website",
+        extra: true,
         date: "2026-10",
         description: "My current personal website.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
@@ -176,6 +180,7 @@ export const PROJECTS: Project[] = [
     */
     {
         name: "Alternate Website",
+        extra: true,
         date: "2025-11",
         description:
             "A sillier, interactive version of my personal website. Try typing something! Also, color palette updates automatically based on what song I'm currently listening to, pulled using the Spotify API.",
@@ -195,6 +200,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Website",
+        extra: true,
         date: "2025-10",
         description: "My first ever personal website.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
@@ -287,6 +293,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "AP Score Reveal",
+        extra: true,
         date: "2025-07",
         description:
             "Chrome extension that hides AP scores until clicked and plays custom sounds and animations for each reveal.",

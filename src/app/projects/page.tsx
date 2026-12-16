@@ -9,6 +9,7 @@ import { getWriteups } from "../data/writeups";
 import { withInstallCounts } from "../data/installs";
 import Row from "./Row";
 import WriteupGrid from "./WriteupGrid";
+import Extras from "./Extras";
 
 export const metadata: Metadata = {
     title: "Projects",
@@ -66,10 +67,13 @@ export default async function Projects() {
                 <div className="mx-auto max-w-2xl px-8 pt-24 pb-24 sm:pt-20">
                     <WriteupGrid writeups={writeups} />
                     <ul className={writeups.length ? "mt-12" : ""}>
-                        {projects.map((p) => (
-                            <Row key={p.name} project={p} />
-                        ))}
+                        {projects
+                            .filter((p) => !p.extra)
+                            .map((p) => (
+                                <Row key={p.name} project={p} />
+                            ))}
                     </ul>
+                    <Extras projects={projects.filter((p) => p.extra)} />
                 </div>
             </div>
             <Nav />

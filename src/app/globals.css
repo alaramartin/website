@@ -632,9 +632,17 @@ body {
 .affil-slide[data-open] .affil-caret {
     transform: none;
 }
+.extras-caret {
+    transform: rotate(-90deg);
+    transition: transform 0.35s ease-out;
+}
+[data-open] > .extras-label .extras-caret {
+    transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
     .affil-slide,
-    .affil-caret {
+    .affil-caret,
+    .extras-caret {
         transition: none;
     }
 }
