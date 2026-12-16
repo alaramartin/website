@@ -18,6 +18,9 @@ export default function Affiliations() {
     const [settling, setSettling] = useState(false);
     const openedAt = useRef(0);
     const lastPoint = useRef({ x: 0, y: 0 });
+    // The pointer that pressed last. A click's own pointerType can't be trusted: iOS Safari
+    // reports a tap's click as "mouse", while its pointerdown says "touch".
+    const pressedWith = useRef("");
     const root = useRef<HTMLDivElement>(null);
 
     // A tap anywhere else, or Escape, closes it.
@@ -67,6 +70,9 @@ export default function Affiliations() {
                     setSettling(false);
                     setOpen(false);
                 }}
+                onPointerDown={(e) => {
+                    pressedWith.current = e.pointerType;
+                }}
                 onClick={(e) => {
                     // On touch, tapping the open list anywhere but a link closes it again.
                     if (open && !(e.target as Element).closest("a, button")) setOpen(false);
@@ -77,9 +83,12 @@ export default function Affiliations() {
                     type="button"
                     aria-expanded={open}
                     aria-controls="experience-list"
-                    onClick={(e) => {
-                        // A mouse opens it by hovering; clicks only toggle for touch and keyboard.
-                        if ((e.nativeEvent as PointerEvent).pointerType !== "mouse") setOpen((o) => !o);
+                    onClick={() => {
+                        // A mouse opens it by hovering; clicks only toggle for touch and keyboard
+                        // (a key press has no pointerdown, so it leaves pressedWith empty).
+                        const byMouse = pressedWith.current === "mouse";
+                        pressedWith.current = "";
+                        if (!byMouse) setOpen((o) => !o);
                     }}
                     className="affil-label flex cursor-default items-center gap-1 whitespace-nowrap lowercase"
                 >
