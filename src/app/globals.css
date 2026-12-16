@@ -322,11 +322,13 @@ body {
     transition: color 0.15s;
 }
 
-.index-row button:hover .index-name {
+.index-row button:hover .index-name,
+.extra-row button:hover .index-name {
     color: rgb(var(--accent-rgb));
 }
 
-.index-row[data-open="true"] .index-name {
+.index-row[data-open="true"] .index-name,
+.extra-row[data-open="true"] .index-name {
     background-image: radial-gradient(
         circle,
         rgb(var(--accent-rgb)) 40%,
@@ -348,12 +350,14 @@ body {
         opacity 0.15s;
 }
 
-.index-row button:hover .index-plus {
+.index-row button:hover .index-plus,
+.extra-row button:hover .index-plus {
     color: rgb(var(--accent-rgb));
     opacity: 1;
 }
 
-.index-row button:focus-visible {
+.index-row button:focus-visible,
+.extra-row button:focus-visible {
     outline: 1.5px solid rgba(var(--accent-rgb), 0.6);
     outline-offset: 2px;
 }
@@ -367,7 +371,8 @@ body {
         opacity 0.18s ease-out;
 }
 
-.index-row[data-open="true"] .index-panel {
+.index-row[data-open="true"] .index-panel,
+.extra-row[data-open="true"] .index-panel {
     grid-template-rows: 1fr;
     opacity: 1;
 }
@@ -379,7 +384,8 @@ body {
     transition: opacity 0.15s ease-out;
 }
 
-.index-row[data-open="true"] .index-stack {
+.index-row[data-open="true"] .index-stack,
+.extra-row[data-open="true"] .index-stack {
     opacity: 0;
 }
 

@@ -28,12 +28,25 @@ export type Project = {
     // public/projects/, e.g. { type: "image", src: "/projects/dock-cleanup.png", alt: "…" }.
     // For a video, `poster` is the still shown before it plays (its first frame if left out).
     media?: Media[];
-    // listed under "extras" at the bottom of /projects, folded away until it's opened
-    extra?: boolean;
+    // listed under "extras" at the bottom of /projects, in this group
+    extra?: ExtraGroup;
 };
+
+// the groups under "extras", in the order they're shown
+export const EXTRA_GROUPS = ["laptop tools", "past websites", "misc"] as const;
+export type ExtraGroup = (typeof EXTRA_GROUPS)[number];
 
 // Newest first; ties keep the order they're listed in.
 export const PROJECTS: Project[] = [
+    {
+        name: "Mac Remote",
+        extra: "laptop tools",
+        date: "2026-12",
+        description:
+            "Control a Mac from your phone, from any network: brightness, volume, audio devices, media keys, Wi-Fi, dark mode, lock and sleep, with live state. You can also type a message on the phone and it shows up in the middle of the Mac's screen.",
+        stack: ["Swift", "TypeScript", "Cloudflare Workers", "WebSockets", "Passkeys"],
+        github: "https://github.com/alaramartin/mac-remote",
+    },
     {
         name: "Claude Phone Use",
         date: "2026-11",
@@ -64,6 +77,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Dock Cleanup",
+        extra: "laptop tools",
         date: "2026-11",
         description:
             "A Mac menu bar app and Raycast extension. Drag a box over icons in your Dock and those apps quit and get removed from it.",
@@ -81,7 +95,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Menubar Todo",
-        extra: true,
+        extra: "laptop tools",
         date: "2026-10",
         description:
             "A tiny to-do list in the Mac menu bar. Your one top goal sits in the middle of the menu bar, so it's always in view.",
@@ -94,7 +108,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Yet Another Personal Website",
-        extra: true,
+        extra: "past websites",
         date: "2026-10",
         description: "My current personal website.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
@@ -180,7 +194,7 @@ export const PROJECTS: Project[] = [
     */
     {
         name: "Alternate Website",
-        extra: true,
+        extra: "past websites",
         date: "2025-11",
         description:
             "A sillier, interactive version of my personal website. Try typing something! Also, color palette updates automatically based on what song I'm currently listening to, pulled using the Spotify API.",
@@ -200,7 +214,7 @@ export const PROJECTS: Project[] = [
     },
     {
         name: "Website",
-        extra: true,
+        extra: "past websites",
         date: "2025-10",
         description: "My first ever personal website.",
         stack: ["React", "NextJS", "TailwindCSS", "TypeScript", "HTML/CSS"],
@@ -292,8 +306,17 @@ export const PROJECTS: Project[] = [
         ],
     },
     {
+        name: "DICOM Anonymizer",
+        extra: "misc",
+        date: "2025-07",
+        description:
+            "Strips patient information from a folder of DICOM scans so the dataset can be shared: de-identifies the metadata and filenames, checks the result, and keeps a private key for mapping the files back. Built at the Stanford AI Development and Evaluation Lab.",
+        stack: ["Python", "pydicom", "Conda"],
+        github: "https://github.com/stanfordaide/dicom-anonymizer",
+    },
+    {
         name: "AP Score Reveal",
-        extra: true,
+        extra: "misc",
         date: "2025-07",
         description:
             "Chrome extension that hides AP scores until clicked and plays custom sounds and animations for each reveal.",
