@@ -22,7 +22,7 @@ export const FACTS: Section[] = [
     {
         label: "studying",
         facts: [
-            { text: "Applied Math and Data Science, UC Berkeley, class of 2029" },
+            { text: "Applied Math and Data Science, UC Berkeley" },
             { text: "Before that: Foothill College (Dean's List) and Palo Alto High School" },
         ],
     },
