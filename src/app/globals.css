@@ -36,6 +36,16 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+/* text highlight: a light wash of the accent, text keeps its own color */
+::selection {
+    background-color: rgba(var(--accent-rgb), var(--selection-alpha, 0.18));
+    color: inherit;
+}
+
+.dark {
+    --selection-alpha: 0.3;
+}
+
 body {
     height: 100vh;
     height: 100dvh; /* the visible screen on phones, not counting the browser's toolbars */
