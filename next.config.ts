@@ -20,4 +20,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createMDX({})(nextConfig);
+// remark-gfm adds footnotes ([^1] in the text, [^1]: source at the bottom), tables and strikethrough.
+// Turbopack only takes plugins by name, so it's a string.
+export default createMDX({ options: { remarkPlugins: ["remark-gfm"] } })(nextConfig);

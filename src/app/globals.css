@@ -520,6 +520,67 @@ body {
     border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
 }
 
+/* Footnotes: [^1] in the text becomes a superscript [1] that jumps to the source list
+   remark-gfm puts at the end of the writeup. */
+.prose-writeup sup {
+    font-family: var(--font-geist-mono);
+    font-size: 0.7em;
+    line-height: 0;
+}
+
+.prose-writeup sup a {
+    background-image: none;
+    color: rgb(var(--accent-rgb));
+}
+
+.prose-writeup sup a::before {
+    content: "[";
+}
+
+.prose-writeup sup a::after {
+    content: "]";
+}
+
+.prose-writeup [data-footnote-ref],
+.prose-writeup .footnotes li {
+    scroll-margin-top: 6rem;
+}
+
+.prose-writeup .footnotes {
+    margin-top: 3em;
+    padding-top: 1.2em;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.prose-writeup .footnotes ol {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: fn;
+}
+
+.prose-writeup .footnotes li {
+    counter-increment: fn;
+    display: flex;
+    gap: 0.6em;
+}
+
+.prose-writeup .footnotes li::before {
+    content: "[" counter(fn) "]";
+    font-family: var(--font-geist-mono);
+    color: rgb(var(--accent-rgb));
+}
+
+.prose-writeup .footnotes li p {
+    margin: 0;
+}
+
+.prose-writeup [data-footnote-backref] {
+    margin-left: 0.3em;
+    background-image: none;
+}
+
 /* "Most recently, I:" items */
 .recent-item {
     position: relative;
