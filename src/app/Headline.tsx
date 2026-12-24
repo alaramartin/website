@@ -290,14 +290,23 @@ export default function Headline() {
         return () => document.removeEventListener("visibilitychange", update);
     }, []);
 
+    // An intro playing over the page draws the name itself, so the word holds until it is done.
+    const [covered, setCovered] = useState(false);
+    useEffect(() => {
+        const update = () => setCovered(document.documentElement.dataset.intro === "playing");
+        update();
+        window.addEventListener("intro-change", update);
+        return () => window.removeEventListener("intro-change", update);
+    }, []);
+
     // Hovering a linked adjective, or fanning them all out, holds the current word; the wait
     // starts over once that ends.
     useEffect(() => {
-        if (paused || fanned || hidden) return;
+        if (paused || fanned || hidden || covered) return;
         const wait = step % WORDS.length === 0 ? NAME_REST_MS : REST_MS;
         const id = setTimeout(() => setStep((s) => s + 1), wait);
         return () => clearTimeout(id);
-    }, [step, paused, fanned, hidden]);
+    }, [step, paused, fanned, hidden, covered]);
 
     // Once a flip lands, load the word for the face now waiting below.
     useEffect(() => {

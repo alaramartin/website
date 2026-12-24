@@ -20,7 +20,9 @@ export default function Nav() {
             {TABS.map(({ label, href }) => {
                 // /projects stays underlined on a writeup page
                 const current =
-                    href === "/" ? pathname === "/" : pathname.startsWith(href);
+                    href === "/"
+                        ? pathname === "/" || /^\/home\d+$/.test(pathname) // the intro previews
+                        : pathname.startsWith(href);
                 return (
                     <Link
                         key={href}
