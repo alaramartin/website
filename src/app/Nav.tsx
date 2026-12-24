@@ -21,7 +21,7 @@ export default function Nav() {
                 // /projects stays underlined on a writeup page
                 const current =
                     href === "/"
-                        ? pathname === "/" || /^\/home\d+$/.test(pathname) // the intro previews
+                        ? pathname === "/"
                         : pathname.startsWith(href);
                 return (
                     <Link

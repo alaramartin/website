@@ -10,14 +10,14 @@ export function buildFullStop(s: Scene): Built {
     const stop = fullStop(s);
     const line = underline(s);
 
-    const HOLD = 450;
+    const HOLD = 1000;
     const STAGGER = 55;
     const FLIGHT = 950;
-    const SHRINK = [1350, 2350];
-    const POP = [2350, 2650];
-    const INK = [2650, 2950];
-    const LINE = [2500, 3150];
-    const END = 3250;
+    const SHRINK = [HOLD + 900, HOLD + 1900];
+    const POP = [HOLD + 1900, HOLD + 2200];
+    const INK = [HOLD + 2200, HOLD + 2500];
+    const LINE = [HOLD + 2050, HOLD + 2700];
+    const END = HOLD + 2800;
     const cover = s.cover(stop.cx, stop.cy);
     const lift = Math.min(m.H * 0.07, 48);
 
@@ -45,7 +45,7 @@ export function buildFullStop(s: Scene): Built {
         stop.sprite.set({ x: stop.x, y: T.baseY, fs: T.fs, op: gone });
 
         line(seg(t, LINE[0], LINE[1], io3));
-        s.groundAlpha(1 - seg(t, 2450, 3100));
+        s.groundAlpha(1 - seg(t, END - 800, END - 150));
     };
 
     return { duration: END, frame };

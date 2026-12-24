@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeBody from "./HomeBody";
+import Intro from "./intro/Intro";
 import { SITE_URL } from "./site";
 import JsonLd, { PERSON, PERSON_REF } from "./JsonLd";
 import { NAME } from "./data/profile";
@@ -36,6 +37,7 @@ export default function Home() {
         <main className="relative h-dvh overflow-hidden">
             <JsonLd data={JSON_LD} />
             <HomeBody />
+            <Intro />
         </main>
     );
 }

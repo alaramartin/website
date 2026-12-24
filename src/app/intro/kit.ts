@@ -10,50 +10,10 @@ export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const linear = (t: number) => t;
 export const io3 = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-export const io5 = (t: number) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2);
-export const out3 = (t: number) => 1 - Math.pow(1 - t, 3);
-export const in3 = (t: number) => t * t * t;
-export const outBack = (t: number) => {
-    const c = 1.70158;
-    return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
-};
 /** How far t is through [a, b], 0 before and 1 after, eased. */
 export const seg = (t: number, a: number, b: number, ease = linear) =>
     ease(clamp01((t - a) / (b - a)));
-export const rad = (deg: number) => (deg * Math.PI) / 180;
-/** An angle folded into (-180, 180]. */
-export const wrap = (deg: number) => {
-    const d = ((deg % 360) + 360) % 360;
-    return d > 180 ? d - 360 : d;
-};
-
 export const NAME_REST = "lara Martin.";
-export const ADJECTIVES = ["programmer", "hacker", "photographer", "student"];
-
-// The headline's fan, as the page has it right now. Closed (the usual case with a mouse), the
-// intro deals out the default hand and folds it itself; open (touch screens open it on load), the
-// intro lands on exactly the cards that are showing.
-export type Fan = {
-    open: boolean;
-    deg: number; // between neighbouring cards
-    pivotEm: number; // how far left of the line the cards turn about
-    slots: number[]; // per word (the name, then ADJECTIVES): cards round from the name, + is below
-};
-
-const DEFAULT_FAN: Fan = { open: false, deg: 6, pivotEm: 10, slots: [0, 1, 2, -2, -1] };
-
-function readFan(box: HTMLElement): Fan {
-    const cards = [...box.querySelectorAll<HTMLElement>("ul > li")];
-    if (cards.length !== DEFAULT_FAN.slots.length) return DEFAULT_FAN;
-    const degs = cards.map((li) =>
-        parseFloat(/rotate\(([-\d.]+)deg\)/.exec(li.style.transform)?.[1] ?? "0"),
-    );
-    const turned = degs.map(Math.abs).filter((d) => d > 0.5);
-    if (turned.length < degs.length - 1) return DEFAULT_FAN;
-    const deg = Math.min(...turned);
-    const pivotEm = Math.abs(parseFloat(cards[0].style.transformOrigin)) || DEFAULT_FAN.pivotEm;
-    return { open: true, deg, pivotEm, slots: degs.map((d) => Math.round(d / deg)) };
-}
 
 export type Metrics = {
     W: number;
@@ -75,16 +35,11 @@ export type Metrics = {
     T: { x: number; y: number; fs: number; midY: number; baseY: number; box: HTMLElement };
     /** The landing's name along the bottom: "ALARA" at F, "MARTIN" at 0.5625 F, one baseline. */
     old: { F: number; baseY: number; alaraX: number; martinX: number; martinF: number };
-    fan: Fan;
 };
 
 function measure(root: HTMLElement): Metrics | null {
-    // The headline's line and the box to hide while the intro draws it: marked on pages that
-    // lay the name out their own way, the homepage's <h1> and its wrapper otherwise.
-    const h1 =
-        document.querySelector<HTMLElement>("[data-intro-line]") ??
-        document.querySelector<HTMLElement>("main h1");
-    const box = document.querySelector<HTMLElement>("[data-intro-box]") ?? h1?.parentElement;
+    const h1 = document.querySelector<HTMLElement>("main h1");
+    const box = h1?.parentElement;
     const name = root.querySelector<HTMLElement>(".intro-ph-name");
     if (!h1 || !box || !name) return null;
 
@@ -145,7 +100,6 @@ function measure(root: HTMLElement): Metrics | null {
             martinX: martin.getBoundingClientRect().left,
             martinF: parseFloat(getComputedStyle(martin).fontSize),
         },
-        fan: readFan(box),
     };
 }
 
@@ -224,8 +178,6 @@ export type Scene = {
     sprite: (ital: string | null, geo: string | null) => Sprite;
     /** Clips the crimson skin to a disc. */
     disc: (x: number, y: number, r: number) => void;
-    /** Clips the crimson skin to any clip-path. */
-    oldClip: (clip: string) => void;
     /** How solid the page-coloured ground is: 1 hides the real page, 0 shows it. */
     groundAlpha: (a: number) => void;
     /** Far enough to cover the whole screen from (x, y). */
@@ -257,9 +209,6 @@ function makeScene(root: HTMLElement, stage: HTMLElement, m: Metrics): Scene {
         disc: (x, y, r) => {
             old.style.clipPath = `circle(${Math.max(0, r).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
         },
-        oldClip: (clip) => {
-            old.style.clipPath = clip;
-        },
         groundAlpha: (a) => {
             ground.style.opacity = `${clamp01(a)}`;
         },
@@ -267,14 +216,10 @@ function makeScene(root: HTMLElement, stage: HTMLElement, m: Metrics): Scene {
     };
 }
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 /**
  * Plays an intro over the page: waits for the typefaces, measures, builds the scene and runs its
  * timeline, then hands over to the real headline underneath. Any click or key skips it.
  * Returns the cleanup.
- *
- * `?t=<ms>` in the address holds the intro at that moment, for looking at a single frame.
  */
 export function mountIntro(
     root: HTMLElement,
@@ -282,11 +227,7 @@ export function mountIntro(
     build: (scene: Scene) => Built,
 ) {
     const placeholder = root.querySelector<HTMLElement>(".intro-ph");
-    const realBox = () =>
-        document.querySelector<HTMLElement>("[data-intro-box]") ??
-        document.querySelector<HTMLElement>("main h1")?.parentElement ??
-        null;
-    const frozen = new URLSearchParams(window.location.search).get("t");
+    const realBox = () => document.querySelector<HTMLElement>("main h1")?.parentElement ?? null;
     let dead = false;
     let run = 0; // bumps on every start, so a stale start gives up
     let raf = 0;
@@ -356,8 +297,6 @@ export function mountIntro(
 
         const ital = getComputedStyle(root).getPropertyValue("--ital").trim();
         await Promise.all([document.fonts.load(`400 64px ${ital}`), document.fonts.ready]);
-        // Touch screens open the headline's fan once the page has measured it; wait for it to land.
-        if (window.matchMedia("(hover: none)").matches) await sleep(800);
         if (dead || mine !== run) return;
 
         const m = measure(root);
@@ -388,13 +327,7 @@ export function mountIntro(
         }
         if (placeholder) placeholder.style.visibility = "hidden";
 
-        if (frozen !== null) {
-            frame(Number(frozen));
-            return;
-        }
-
         listen("resize", finish);
-        listen("intro-skip" as keyof WindowEventMap, finish);
 
         const t0 = performance.now();
         const tick = (now: number) => {
@@ -412,8 +345,6 @@ export function mountIntro(
         listen("keydown", finish);
     };
 
-    const replay = () => void start();
-    window.addEventListener("intro-replay", replay);
     void start();
 
     return () => {
@@ -421,18 +352,8 @@ export function mountIntro(
         mark(false);
         stop();
         built?.cleanup?.();
-        window.removeEventListener("intro-replay", replay);
         const box = realBox();
         if (box) box.style.opacity = "";
-    };
-}
-
-/** A point `r` out from (px, py) along `deg`, then `perp` across (down, before the turn). */
-export function onSpoke(px: number, py: number, deg: number, r: number, perp = 0) {
-    const a = rad(deg);
-    return {
-        x: px + r * Math.cos(a) - perp * Math.sin(a),
-        y: py + r * Math.sin(a) + perp * Math.cos(a),
     };
 }
 
